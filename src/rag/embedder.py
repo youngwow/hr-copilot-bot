@@ -31,7 +31,7 @@ class GigaEmbedder:
     """
     ai-sage/Giga-Embeddings-instruct via transformers.
 
-    The 3B model is loaded lazily on first use: fp16 + eager attention on CUDA, fp32 on CPU.
+    The 3B model is loaded lazily on first use: bf16 + eager attention on CUDA, fp32 on CPU.
     """
 
     def __init__(
@@ -69,9 +69,14 @@ class GigaEmbedder:
             self._device = "cuda" if torch.cuda.is_available() else "cpu"
         else:
             self._device = self._device_setting
-        dtype = torch.float16 if self._device == "cuda" else torch.float32
+        dtype = torch.bfloat16 if self._device == "cuda" else torch.float32
 
         started = time.time()
+        self._tokenizer = AutoTokenizer.from_pretrained(
+            self._model_name,
+            trust_remote_code=True,
+            token=self._hf_token or None,
+        )
         model = AutoModel.from_pretrained(
             self._model_name,
             trust_remote_code=True,
@@ -80,11 +85,6 @@ class GigaEmbedder:
             token=self._hf_token or None,
         )
         self._model = model.to(self._device).eval()
-        self._tokenizer = AutoTokenizer.from_pretrained(
-            self._model_name,
-            trust_remote_code=True,
-            token=self._hf_token or None,
-        )
         logger.info(
             f"Embedding model {self._model_name} loaded on {self._device} "
             f"in {time.time() - started:.0f}s"
