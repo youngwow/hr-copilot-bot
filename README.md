@@ -30,13 +30,10 @@ curl -X POST localhost:8000/api/v1/chat -H 'Content-Type: application/json' \
   -d '{"chat_id":"demo","user_id":"100001","text":"За сколько дней нужно предупреждать об отпуске?"}'
 ```
 
-## Архитектура
+## Документация
 
-Подробнее об архитектуре читайте в [architecture.md](docs/architecture.md).
-
-## Ограничения
-
-Подробнее об ограничениях читайте в [limitations.md](docs/limitations.md).
+- [Архитектура](docs/architecture.md) — Model-Service-Repository, граф агента (LangGraph), безопасность, отказоустойчивость
+- [Ограничения](docs/limitations.md) — метрики качества и другие ограничения
 
 ## Что реализовано
 
